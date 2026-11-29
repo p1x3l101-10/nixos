@@ -89,6 +89,10 @@ in
         webRichPresence.enable = true;
         webScreenShareFixes.enable = true;
       };
+      enabledThemeLinks = [
+        "disblockOrigin"
+        "https://allpurposemat.codeberg.page/Disblock-Origin/DisblockOrigin.theme.css"
+      ];
     };
     quickCss = builtins.concatStringsSep "\n" [
       # Hide the annoying profile effects
