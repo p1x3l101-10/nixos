@@ -36,6 +36,7 @@ in transcribeBookmarks {
         Target = "https://target.wd5.myworkdayjobs.com/en-US/targetcareers/userHome";
       };
       "Graphing Calculator" = "https://desmos.com/calculator";
+      "PronounDB" = "https://pronoundb.org/me";
     })
     (mkOrdered "Manuals" {
       "NixOS Modules" = {
