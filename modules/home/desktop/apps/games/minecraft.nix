@@ -20,7 +20,6 @@ in {
   programs.prismlauncher = {
     enable = true;
     settings = {
-      ApplicationTheme = "system";
       AutoCloseConsole = false;
       AutomaticJavaDownload = false;
       AutomaticJavaSwitch = true;
