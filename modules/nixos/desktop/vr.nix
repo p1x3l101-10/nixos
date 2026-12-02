@@ -109,14 +109,14 @@ in {
   services.udev.extraRules = let
     runCommand = lib.strings.concatStringsSep " " [
       "${config.systemd.package}/bin/systemctl"
-      "--machine=${config.users.users.pixel.name}@.host"
+      "--machine=${config.users.users.nova.name}@.host"
       "--user"
       "start"
       "wivrn-launch.service"
     ];
     stopCommand = lib.strings.concatStringsSep " " [
       "${config.systemd.package}/bin/systemctl"
-      "--machine=${config.users.users.pixel.name}@.host"
+      "--machine=${config.users.users.nova.name}@.host"
       "--user"
       "stop"
       "wivrn-launch.service"

@@ -24,5 +24,5 @@
     };
   };
   # Set user-specific needs for gamemode use
-  users.users.pixel.extraGroups = [ "gamemode" ];
+  users.users.nova.extraGroups = [ "gamemode" ];
 }

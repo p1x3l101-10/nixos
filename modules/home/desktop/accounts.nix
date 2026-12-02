@@ -76,7 +76,7 @@ in
               useStartTls = true;
             };
           };
-          passwordCommand = "keepassxc-cli show -y 1 --no-password /home/pixel/Sync/Keepass/keepass.kdbx 'Logins/OCCC Microsoft' -a Password";
+          passwordCommand = "keepassxc-cli show -y 1 --no-password /home/nova/Sync/Keepass/keepass.kdbx 'Logins/OCCC Microsoft' -a Password";
           folders = {
             drafts = "Drafts";
             inbox = "Inbox";
@@ -134,7 +134,7 @@ in
             messageFilters = [ ];
             settings = id: (eLib.attrsets.compressAttrs "." {});
           };
-          passwordCommand = "keepassxc-cli show -y 1 --no-password /home/pixel/Sync/Keepass/keepass.kdbx Logins/ExsMachina -a Password";
+          passwordCommand = "keepassxc-cli show -y 1 --no-password /home/nova/Sync/Keepass/keepass.kdbx Logins/ExsMachina -a Password";
         };
       };
     };

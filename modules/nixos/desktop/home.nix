@@ -6,7 +6,7 @@ in {
   imports = with inputs; [
     home-manager.nixosModules.home-manager
   ];
-  users.users.pixel = {
+  users.users.nova = {
     isNormalUser = true;
     initialHashedPassword = "$6$oV5Ug.0o/PznQ3IX$D7.E83RZxPJ35MfLKdTgXxCWXi/Wyl3WFfOpzQinlL46puf8bgzbpL0usTFnOhyeUvHcrV30nnCGKprPFsuGM1";
     extraGroups = [
@@ -16,7 +16,7 @@ in {
       "tablet"
       "adbusers"
     ];
-    home = "/home/pixel";
+    home = "/home/pixel"; # TODO: Move home folder fully
     description = "Nova";
     uid = 1000;
   };
@@ -34,7 +34,7 @@ in {
       inherit (final.ext) inputs;
       eLib = final.ext.lib;
     });
-    users.pixel = { osConfig, lib, ... }: (
+    users.nova = { osConfig, lib, ... }: (
       ext.lib.lists.switch [
         {
           case = (osConfig.networking.hostName == "stellar-pc");

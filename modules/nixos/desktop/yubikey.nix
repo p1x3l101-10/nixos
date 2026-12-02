@@ -9,7 +9,7 @@
   hardware.gpgSmartcards.enable = true;
   services.u2f = {
     enable = true;
-    users.pixel.keys = [
+    users.nova.keys = [
       # Primary Key
       ## Desktop
       {

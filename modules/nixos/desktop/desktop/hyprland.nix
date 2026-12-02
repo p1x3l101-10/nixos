@@ -20,6 +20,6 @@ in lib.fix (self: {
   # Autologin on boot
   services.getty = {
     autologinOnce = true;
-    autologinUser = "pixel";
+    autologinUser = "nova";
   };
 })

@@ -28,7 +28,7 @@
   environment.persistence."/nix/host/state/System".directories = [
     { directory = "/var/lib/cups"; user = config.users.users.cups.name; group = config.users.users.cups.group; mode = "u=rwx,g=rx,o=rx"; }
   ];
-  users.users.pixel.extraGroups = [
+  users.users.nova.extraGroups = [
     "lpadmin"
   ];
 }

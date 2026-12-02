@@ -9,5 +9,5 @@
       options = lib.mkDefault "--delete-older-than 2d";
     };
   };
-  environment.etc.nixos.source = "/home/pixel/Programs/nixos";
+  environment.etc.nixos.source = "/home/nova/Programs/nixos";
 }

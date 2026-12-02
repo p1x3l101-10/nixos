@@ -28,5 +28,5 @@ in {
       (imperSubst "/etc/NetworkManager/system-connections")
     ]
   );
-  users.users.pixel.extraGroups = [ "networkmanager" ];
+  users.users.nova.extraGroups = [ "networkmanager" ];
 }

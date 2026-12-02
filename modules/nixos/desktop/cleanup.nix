@@ -2,8 +2,8 @@
 
 {
   environment.cleanup = {
-    enable = true;
-    baseDir = "/nix/host/state/UserData/home/pixel";
+    enable = false;
+    baseDir = "/nix/host/state/UserData/home/nova";
     trashDir = "/nix/host/state/deletionSave";
     allowedPaths = (map (x: "/${x}") (
       [

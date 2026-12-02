@@ -1,8 +1,8 @@
 { config, ... }:
 
 let
-  nushellPkg = config.home-manager.users.pixel.programs.nushell.package;
+  nushellPkg = config.home-manager.users.nova.programs.nushell.package;
 in {
-  users.users.pixel.shell = nushellPkg;
+  users.users.nova.shell = nushellPkg;
   environment.shells = [ nushellPkg ];
 }
