@@ -34,7 +34,7 @@ def "ghApi GET" [ path: string ]: nothing -> any {
 
 def getNixHash []: string -> string {
   let url = $in
-  ^nix store prefetch-file --hash-type sha256 --json $url
+  ^nix store prefetch-file --hash-type sha256 --json $url --unpack
   | from json
   | get hash
 }
