@@ -1,11 +1,10 @@
-{ config, lib, pkgs, ... }:
+{ config, lib, ext, ... }:
 
 let
   inherit (lib) mkEnableOption mkOption types mkIf;
   cfg = config.programs.millennium-steam.themes.SpaceTheme;
   bool2Str = bool: if (bool) then "yes" else "no";
   bool2StrED = bool: if (bool) then "Enabled" else "Disabled";
-  themeList = import ../themeList.nix { inherit (pkgs) fetchZip fetchFromGitHub; };
   inherit (import ../paths.nix) skinpath;
   mkDefaultStr = option: default: if (option == default) then "${option} (default)" else option;
   mkSimpleBool = description: mkOption {
@@ -18,7 +17,7 @@ in {
     enable = mkEnableOption "SpaceTheme";
     package = mkOption {
       type = types.package;
-      default = themeList.SpaceTheme;
+      default = ext.selfPkgs.millenniumThemes.spaceTheme;
     };
     settings = {
       # NOTE: any spelling errors here reflect the mistakes of upstream

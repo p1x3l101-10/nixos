@@ -1,0 +1,64 @@
+#!/usr/bin/env nu
+
+const repoAddr = "SpaceTheme/Steam"
+const releaseBranch = "main"
+const apiHeaders = {
+  X-GitHub-Api-Version: "2026-03-10"
+  Accept: "application/vnd.github+json"
+}
+
+# Adds any auth token from the environment if needed/available
+def "ghApi envApiHeaders" []: nothing -> record {
+  if (($env.GITHUB_API_TOKEN? | default null) != null) {
+    return (
+      $apiHeaders
+      | upsert Authorization $"Bearer ($env.GITHUB_API_TOKEN)"
+    )
+  } else {
+    return $apiHeaders
+  }
+}
+
+# Make a GET request to the github api
+def "ghApi GET" [ path: string ]: nothing -> any {
+  let url = (
+    {
+      scheme: https
+      host: api.github.com
+      path: $path
+    } | url join
+  )
+  http get $url --headers (ghApi envApiHeaders)
+}
+
+def getNixHash []: string -> string {
+  let url = $in
+  ^nix store prefetch-file --hash-type sha256 --json $url
+  | from json
+  | get hash
+}
+
+def getSrcUrl []: string -> string {
+  let attrPath = $in
+  ^nix eval $".#($attrPath).url"
+  | str replace --all `"` ""
+}
+
+def main [ packagePath: string ] {
+  let revision = (
+    ghApi GET ("/repos" | path join $repoAddr | path join "commits" | path join $releaseBranch)
+    | get sha
+  )
+  let attrPath = (
+    $packagePath
+    | str replace "legacyPackages/" ""
+    | str replace --all "/" "."
+  )
+  {
+    src: {
+      rev: $revision
+      hash: ($attrPath | getSrcUrl | getNixHash)
+    }
+  }
+  | save --force ($packagePath | path join "info.json")
+}
