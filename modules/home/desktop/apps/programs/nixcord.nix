@@ -51,7 +51,6 @@ in
         copyFileContents.enable = true;
         customRpc.enable = true;
         favoriteEmojiFirst.enable = true;
-        fixYoutubeEmbeds.enable = true;
         loadingQuotes.enable = true;
         mentionAvatars.enable = true;
         messageLogger = {
@@ -84,7 +83,6 @@ in
           useDevIcon = "COLOR";
         };
         spotifyCrack.enable = true;
-        youtubeAdblock.enable = true;
         volumeBooster.enable = true;
         webRichPresence.enable = true;
         webScreenShareFixes.enable = true;
