@@ -2,6 +2,7 @@
 
 const repoAddr = "SpaceTheme/Steam"
 const releaseBranch = "main"
+const nixFakeHash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
 const apiHeaders = {
   X-GitHub-Api-Version: "2026-03-10"
   Accept: "application/vnd.github+json"
@@ -54,6 +55,13 @@ def main [ packagePath: string ] {
     | str replace "legacyPackages/" ""
     | str replace --all "/" "."
   )
+  {
+    src: {
+      rev: $revision
+      hash: $nixFakeHash
+    }
+  }
+  | save --force ($packagePath | path join "info.json")
   {
     src: {
       rev: $revision
