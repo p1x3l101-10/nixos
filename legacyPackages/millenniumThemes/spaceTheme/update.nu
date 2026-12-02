@@ -40,7 +40,7 @@ def getNixHash []: string -> string {
 
 def getSrcUrl []: string -> string {
   let attrPath = $in
-  ^nix eval $".#($attrPath).url"
+  ^nix eval $".#($attrPath).src.url"
   | str replace --all `"` ""
 }
 
