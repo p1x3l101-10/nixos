@@ -1,6 +1,7 @@
 #!/usr/bin/env nu
 
 const repoAddr = "ful1e5/BreezeX_Cursor"
+const nixFakeHash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
 const apiHeaders = {
   X-GitHub-Api-Version: "2026-03-10"
   Accept: "application/vnd.github+json"
@@ -32,7 +33,7 @@ def "ghApi GET" [ path: string ]: nothing -> any {
 
 def getNixHash []: string -> string {
   let url = $in
-  ^nix store prefetch-file --hash-type sha256 --json $url
+  ^nix store prefetch-file --hash-type sha256 --json $url --unpack
   | from json
   | get hash
 }
@@ -58,6 +59,13 @@ def main [ packagePath: string ] {
     | str replace "legacyPackages/" ""
     | str replace --all "/" "."
   )
+  {
+    src: {
+      rev: $revision
+      hash: $nixFakeHash
+    }
+  }
+  | save --force ($packagePath | path join "info.json")
   {
     version: ($latestRelease | str replace "v" "")
     src: {
