@@ -16,7 +16,7 @@ in {
       "tablet"
       "adbusers"
     ];
-    home = "/home/pixel"; # TODO: Move home folder fully
+    home = "/home/nova";
     description = "Nova";
     uid = 1000;
   };
