@@ -1,17 +1,16 @@
-{ config, lib, pkgs, ... }:
+{ config, lib, ext, ... }:
 
 let
   inherit (lib) mkEnableOption mkOption types mkIf;
   cfg = config.programs.millennium-steam.themes.NEVKO-UI;
   bool2Str = bool: if (bool) then "yes" else "no";
-  themeList = import ../themeList.nix { inherit (pkgs) fetchZip fetchFromGitHub; };
   inherit (import ../paths.nix) skinpath;
 in {
   options.programs.millennium-steam.themes.NEVKO-UI = {
     enable = mkEnableOption "NEVKO-UI";
     package = mkOption {
       type = types.package;
-      default = themeList.NEVKO-UI;
+      default = ext.selfPkgs.millenniumThemes.NEVKO-UI;
     };
     settings = {
       altOnlineIndicator = mkOption {
