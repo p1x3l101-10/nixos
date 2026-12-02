@@ -16,7 +16,6 @@
     ./corefonts.nix
     ./cleanup.nix
     ./bluetooth.nix
-    ./earlyshell.nix
     ./gamemode.nix
     ./home-licences.nix
     ./home.nix
