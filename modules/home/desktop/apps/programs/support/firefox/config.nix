@@ -66,12 +66,14 @@
     little-window.enabled = false;
     view = {
       sidebar-expanded = false;
+      "sidebar-expanded.max-width" = 10;
       use-single-toolbar = false;
       compact.enable-at-startup = false;
       grey-out-inactive-windows = false;
     };
     workspaces.seperate-essentials = false;
     widget.linux.transparency = true;
+    experimental-no-window-controls = true;
     theme = {
       gradient.show-custom-colors = true;
       acrylic-elements = true;
