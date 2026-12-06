@@ -2,6 +2,6 @@
 
 {
   nix.registry = with ext.inputs; {
-    inherit nixpkgs-unfree;
+    nixpkgs-unfree.flake = nixpkgs-unfree;
   };
 }
