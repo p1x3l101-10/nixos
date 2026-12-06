@@ -9,6 +9,7 @@
     ./content-addressed.nix
     ./editor.nix
     ./experimental.nix
+    ./flake-registry.nix
     ./git.nix
     ./hideGetty.nix
     ./impermanence.nix

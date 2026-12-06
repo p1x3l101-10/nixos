@@ -7,6 +7,11 @@
     # Pin the common ones
     nixpkgs.follows = "nixpkgs-unstable";
     nixpkgs-stable.follows = "nixpkgs-26_05";
+    # Only used for an internal flake registry so I dont need to use `--impure`
+    nixpkgs-unfree = {
+      url = "github:numtide/nixpkgs-unfree";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     # Declare the remaining inputs I need
     ## Speeds up eval for the flakes that use it by only using the arch I use
     systems.url = "github:nix-systems/x86_64-linux";
