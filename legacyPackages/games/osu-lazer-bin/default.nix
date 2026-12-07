@@ -9,6 +9,7 @@
   makeWrapper,
   symlinkJoin,
   gamemode,
+  callPackage,
   pipewire_latency ? "64/44100", # reasonable default
   pipewire_quantum ? pipewire_latency, # Added by me to help with crackling
   gmrun_enable ? true, # keep this flag for compatibility
@@ -74,7 +75,12 @@ symlinkJoin {
     osu-mime
   ];
 
-  passthru.updateScript = ./update.nu;
+  passthru = {
+    updateScript = ./update.nu;
+    tachyon = callPackage ./. {
+      releaseStream = "tachyon";
+    };
+  };
   meta = {
     description = "Rhythm is just a *click* away";
     longDescription = "osu-lazer extracted from the official AppImage to retain multiplayer support.";
