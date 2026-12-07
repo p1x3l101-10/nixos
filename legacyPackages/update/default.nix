@@ -6,7 +6,12 @@
 
 let
   types = ext.lib.infusion.mkTypes "Automatic Updater" (yants: with yants; rec {
-    commandType = either (list (either path string)) path;
+    commandFunction = function;
+    commandType = eitherN [
+      (list (either path string))
+      commandFunction
+      path
+    ];
     updateBlock = struct "updateBlock" {
       command = commandType;
       attrPath = option string;
@@ -27,17 +32,30 @@ let
   # TODO: Try to match `update.nix`
   # See more: `https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#automatic-package-updates`
   assembleUpdater = defun (with types; [ validUpdateTypes string updateBlockStrict ]) (updateBlock: attrPath:
-    (
+    let
+      resolveFunctionArgs = attrPath: {
+        inherit attrPath;
+        packagePath = "legacyPackages/${(builtins.replaceStrings [ "." ] [ "/" ]) attrPath}";
+      };
+    in (
       if (types.commandType.check updateBlock) then (
-        if (builtins.isList updateBlock) then (
-          {
-            command = updateBlock;
-            inherit attrPath;
-            supportedFeatures = [];
-          }
+        if ((builtins.isList updateBlock) || (builtins.isFunction updateBlock)) then (
+          if (builtins.isList updateBlock) then (
+            {
+              command = updateBlock;
+              inherit attrPath;
+              supportedFeatures = [];
+            }
+          ) else (
+            {
+              command = updateBlock (resolveFunctionArgs attrPath);
+              inherit attrPath;
+              supportedFeatures = [];
+            }
+          )
         ) else (
           {
-            command = [ updateBlock "legacyPackages/${(builtins.replaceStrings [ "." ] [ "/" ] attrPath)}" ]; # Automatically pass the package path to a simple updater
+            command = [ updateBlock (resolveFunctionArgs attrPath).packagePath ]; # Automatically pass the package path to a simple updater
             inherit attrPath;
             supportedFeatures = [];
           }
@@ -46,7 +64,13 @@ let
         let
           defaultPart = partName: default: if (builtins.hasAttr partName updateBlock) then (updateBlock."${partName}") else default;
         in {
-          inherit (updateBlock) command;
+          command = (
+            if (builtins.isFunction updateBlock.command) then (
+              updateBlock.command (resolveFunctionArgs attrPath)
+            ) else (
+              updateBlock.command
+            )
+          );
           attrPath = defaultPart "attrPath" attrPath;
           supportedFeatures = defaultPart "supportedFeatures" [];
         }
