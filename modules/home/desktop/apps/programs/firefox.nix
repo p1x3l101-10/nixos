@@ -1,4 +1,4 @@
-{ ... }@hmArgs:
+{ config, pkgs, ... }@hmArgs:
 
 let
   defaultProfile = "zusmmr59.default";
@@ -6,6 +6,7 @@ let
 in {
   programs.firefox = {
     enable = true;
+    configPath = "${config.xdg.configHome}/mozilla/firefox";
     policies = loadValue "policies";
     profiles."${defaultProfile}" = {
       isDefault = true;
