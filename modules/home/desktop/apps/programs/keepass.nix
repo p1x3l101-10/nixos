@@ -30,6 +30,9 @@
     keepass-otpkeyprov
     kpcli
   ];
+  programs.firefox.nativeMessagingHosts = [
+    config.programs.keepassxc.package
+  ];
   programs.zen-browser.nativeMessagingHosts = [
     config.programs.keepassxc.package
   ];
