@@ -111,29 +111,6 @@
       cache = true;
     };
   };
-  zen = {
-    welcome-screen.seen = true;
-    little-window.enabled = false;
-    view = {
-      sidebar-expanded = false;
-      "sidebar-expanded.max-width" = 10;
-      use-single-toolbar = false;
-      compact.enable-at-startup = false;
-      grey-out-inactive-windows = false;
-    };
-    workspaces.seperate-essentials = false;
-    widget.linux.transparency = true;
-    experimental-no-window-controls = true;
-    theme = {
-      gradient.show-custom-colors = true;
-      acrylic-elements = true;
-    };
-    # I dont like window sync, windows are new sessions damnit
-    window-sync = {
-      enabled = false;
-      prefer-unsynced-windows = true;
-    };
-  };
   network = {
     auth.subresource-http-auth-allow = 1;
     protocol-handler.expose-all = true;
@@ -146,9 +123,5 @@
       enabled = false;
       appMenuSignInPromo.dismissed = true;
     };
-  };
-  mod.sameerasw = {
-    zen_trackpad_anim = true;
-    zen_urlbar_zoom_anim = true;
   };
 }

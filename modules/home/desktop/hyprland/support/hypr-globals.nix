@@ -19,7 +19,7 @@ in lib.fix (self: {
   apps = processDesktop {
     terminal = "foot";
     fileManager = "yazi";
-    web = "zen-twilight";
+    web = "firefox";
     documentViewer = "okular";
     imageViewer = "feh";
     videoPlayer = "mpv";
