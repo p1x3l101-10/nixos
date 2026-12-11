@@ -1,11 +1,12 @@
 { ext
 , stdenvNoCC
+, updaters
 , fetchFromGitHub
 }:
 
 let
   info = builtins.fromJSON (builtins.readFile ./info.json);
-in stdenvNoCC.mkDerivation {
+in stdenvNoCC.mkDerivation (final: {
   name = "NEVKO-UI";
   version = info.src.rev;
   src = fetchFromGitHub {
@@ -18,5 +19,7 @@ in stdenvNoCC.mkDerivation {
     cp -r $src $out
   '';
 
-  passthru.updateScript = ./update.nu;
-}
+  passthru.updateScript = updaters.github {
+    inherit (final.src) owner repo;
+  };
+})

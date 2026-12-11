@@ -2,13 +2,14 @@
 , lib
 , stdenv
 , fetchFromGitHub
+, updaters
 , outlineColor ? "#FFFFFF"
 , baseColor ? "#4D4D4D"
 }:
 
 let
   info = builtins.fromJSON (builtins.readFile ./info.json);
-in stdenv.mkDerivation {
+in stdenv.mkDerivation (final: {
   name = "BreezeX_Cursor";
   inherit (info) version;
 
@@ -18,5 +19,7 @@ in stdenv.mkDerivation {
     inherit (info.src) rev hash;
   };
 
-  passthru.updateScript = ./update.nu;
-}
+  passthru.updateScript = updaters.github {
+    inherit (final.src) owner repo;
+  };
+})

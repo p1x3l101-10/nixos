@@ -1,7 +1,5 @@
 #!/usr/bin/env nu
 
-const repoAddr = "SpaceTheme/Steam"
-const releaseBranch = "main"
 const nixFakeHash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
 const apiHeaders = {
   X-GitHub-Api-Version: "2026-03-10"
@@ -45,15 +43,19 @@ def getSrcUrl []: string -> string {
   | str replace --all `"` ""
 }
 
-def main [ packagePath: string ] {
-  let revision = (
-    ghApi GET ("/repos" | path join $repoAddr | path join "commits" | path join $releaseBranch)
-    | get sha
+def main [
+  packagePath: string
+  attrPath: string
+  repoAddr: string
+] {
+  let latestRelease = (
+    ghApi GET ("/repos" | path join $repoAddr | path join "releases")
+    | first
+    | get tag_name
   )
-  let attrPath = (
-    $packagePath
-    | str replace "legacyPackages/" ""
-    | str replace --all "/" "."
+  let revision = (
+    ghApi GET ("/repos" | path join $repoAddr | path join "commits" | path join $latestRelease)
+    | get sha
   )
   {
     src: {
@@ -63,6 +65,7 @@ def main [ packagePath: string ] {
   }
   | save --force ($packagePath | path join "info.json")
   {
+    version: ($latestRelease | str replace "v" "")
     src: {
       rev: $revision
       hash: ($attrPath | getSrcUrl | getNixHash)
