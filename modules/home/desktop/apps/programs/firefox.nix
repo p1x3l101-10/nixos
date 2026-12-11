@@ -11,7 +11,7 @@ in {
       isDefault = true;
       extensions = {
         force = true;
-        packages = loadValue "extensions";
+        inherit (loadValue "extensions") packages settings;
       };
       settings = loadValue "config";
       search = {
