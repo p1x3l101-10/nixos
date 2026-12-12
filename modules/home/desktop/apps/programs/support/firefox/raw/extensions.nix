@@ -16,7 +16,49 @@ with extensionRepos.ryceeNur;
   ipfs-companion
   old-reddit-redirect
   reddit-enhancement-suite
-  keepassxc-browser
+  (mkConfExtension keepassxc-browser {
+    settings.settings = {
+      autoReconnect = false;
+      afterFillSorting = "sortByMatchingCredentials";
+      afterFillSortingTotp = "sortByRelevantEntry";
+      autoCompleteUsernames = true;
+      autoFillAndSend = false;
+      autoFillSingleEntry = false;
+      autoFillRelevantCredential = false;
+      autoFillSingleTotp = false;
+      autoRetrieveCredentials = true;
+      autoSubmit = false;
+      bannerPosition = 1;
+      checkUpdateKeePassXC = 0;
+      clearCredentialsTimeout = 10;
+      colorTheme = "system";
+      connectionMethod = "nativemessaging";
+      credentialSorting = "sortByGroupAndTitle";
+      debugLogging = false;
+      defaultGroup = "Logins";
+      defaultPasskeyGroup = "Logins";
+      defaultPasswordManager = false;
+      defaultGroupAlwaysAsk = false;
+      downloadFaviconAfterSave = true;
+      passkeys = true;
+      passkeysFallback = false;
+      redirectAllowance = 3;
+      saveDomainOnly = true;
+      showGettingStartedGuideAlert = false;
+      showGroupNameInAutocomplete = true;
+      showLoginFormIcon = true;
+      showLoginNotifications = true;
+      showNotifications = true;
+      showOTPIcon = true;
+      showTroubleshootingGuideAlert = true;
+      useCompactMode = false;
+      useMonochromeToolbarIcon = false;
+      useObserver = true;
+      usePredefinedSites = true;
+      usePasswordGeneratorIcons = false;
+      sitePreferences = [];
+    };
+  })
   redirect-to-wiki-gg
   unpaywall
   #tampermonkey

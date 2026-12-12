@@ -11,7 +11,7 @@ let
       addonId = string;
       settings = attrs any;
       package = drv;
-      permissions = list string;
+      permissions = option (list string);
     };
     extensionConfig = struct "extensionConfig" {
       settings = attrs any;
@@ -65,8 +65,15 @@ types.validExtensionBlock (processExtensions (import ./raw/extensions.nix {
   mkConfExtension = defun (with types; [ drv extensionConfig processedExtension ]) (package: config:
     {
       inherit (package) addonId;
-      inherit (config) settings permissions;
+      inherit (config) settings;
       inherit package;
+      permissions = (
+        if (builtins.hasAttr "permissions" config) then (
+          config.permissions
+        ) else (
+          null
+        )
+      );
     }
   );
 }))
