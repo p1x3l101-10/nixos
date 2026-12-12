@@ -1,5 +1,11 @@
 {
   svg.context-properties.content.enabled = true;
+  layers.acceleration.force-enabled = true;
+  gfx.webrender = {
+    all = true;
+    enabled = true;
+  };
+  layout.css.backdrop-filter.enabled = true;
   browser = {
     contextual-password-manager.enabled = false;
     search.suggest.enabled = true;
@@ -124,4 +130,5 @@
       appMenuSignInPromo.dismissed = true;
     };
   };
+  toolkit.legacyUserProfileCustomizations.stylesheets = true;
 }

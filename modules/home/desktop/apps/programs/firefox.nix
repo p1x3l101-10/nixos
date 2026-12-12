@@ -23,6 +23,7 @@ in {
         force = true;
         settings = loadValue "bookmarks";
       };
+      inherit (loadValue "chrome") userContent userChrome;
     };
   };
   stylix.targets.firefox.profileNames = [ defaultProfile ];
