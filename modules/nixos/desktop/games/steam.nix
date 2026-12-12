@@ -1,18 +1,9 @@
 { pkgs, config, ext, ... }:
 
-let
-  msPkgs = ext.inputs.millennium.packages."${ext.system}";
-  /*
-  steamPkg = msPkgs.millennium-steam.override {
-    inherit (ext.stable.pkgs) pkgsi686Linux;
-  };
-  */
-  steamPkg = msPkgs.millennium-steam;
-  #steamPkg = pkgs.steam;
-in {
+{
   programs.steam = {
     enable = true;
-    package = steamPkg.override {
+    package = pkgs.steamWithMillennium.override {
       extraEnv = {
         STEAM_LAUNCH_WRAPPER_SCOPE = "1";
         PRESSURE_VESSEL_SYSTEMD_SCOPE = "1";
