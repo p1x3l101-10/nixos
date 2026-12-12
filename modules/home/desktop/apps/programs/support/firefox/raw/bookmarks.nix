@@ -53,6 +53,7 @@ in transcribeBookmarks {
         "Nix.Dev" = "https://nix.dev/";
         "Nix Builtins and Nixpkgs Lib" = "https://teu5us.github.io/nix-lib.html";
         "Nixpkgs Manual" = "https://ryantm.github.io/nixpkgs";
+        "Yants" = "https://github.com/divnix/yants";
       };
       "Nushell Documentation" = {
         "The Nushell Book" = "https://www.nushell.sh/book/";
