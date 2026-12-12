@@ -19,7 +19,9 @@ in stdenvNoCC.mkDerivation (final: {
     cp -r $src $out
   '';
 
+  /*
   passthru.updateScript = updaters.github {
     inherit (final.src) owner repo;
   };
+  */
 })

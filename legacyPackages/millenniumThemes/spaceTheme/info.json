@@ -1,6 +1,7 @@
 {
+  "version": "info",
   "src": {
-    "rev": "a4a32ec19c6597cb739cbf347bd33bf5451cb47a",
-    "hash": "sha256-bByEkrXwDqZBa0MSbUdJEFTweloxJ5N+wHxafmBCorU="
+    "rev": "37bcca80e0d229eb1e64288c509b23af748a45c0",
+    "hash": "sha256-prr2kB0vMk65k3EglBxbyhisZipi1RrfbtBre0awFgE="
   }
 }
