@@ -35,6 +35,7 @@
     autoDisableScopes = 0;
     getAddons.showPane = false;
     htmlaboutaddons.recommendations.enabled = false;
+    webextensions.ExtensionStorageIDB.enabled = false;
     update.enabled = false;
   };
   cookiebanners = {
