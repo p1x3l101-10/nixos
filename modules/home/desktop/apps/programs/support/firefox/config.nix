@@ -1,3 +1,3 @@
 { ext, ... }:
 
-ext.lib.attrsets.compressAttrs "." (import ./config.raw.nix)
+ext.lib.attrsets.compressAttrs "." (import ./raw/config.nix)
