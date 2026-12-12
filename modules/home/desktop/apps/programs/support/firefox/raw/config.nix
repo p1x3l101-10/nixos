@@ -10,63 +10,11 @@
     contextual-password-manager.enabled = false;
     search.suggest.enabled = true;
     startup.page = 0;
-    firefox-view.feature-tour = builtins.toJSON {
-      message = "FIREFOX_VIEW_FEATURE_TOUR";
-      screen = "";
-      complete = true;
-    };
-    uiCustomization = builtins.toJSON {
-      placements = {
-        widget-overflow-fixed-list = [];
-        unified-extensions-area = [];
-        nav-bar = [
-          "sidebar-button"
-          "back-button"
-          "forward-button"
-          "stop-reload-button"
-          "customizableui-special-spring1"
-          "vertical-spacer"
-          "urlbar-container"
-          "customizableui-special-spring2"
-          "downloads-button"
-          "unified-extensions-button"
-          "reset-pbm-toolbar-button"
-          "alltabs-button"
-          "smartwindow-group-tabs-button"
-          "ai-window-toggle"
-        ];
-        toolbar-menubar = [
-          "menubar-items"
-        ];
-        TabsToolbar = [];
-        vertical-tabs = [
-          "tabbrowser-tabs"
-        ];
-        PersonalToolbar = [
-          "personal-bookmarks"
-        ];
-      };
-      seen = [
-        "developer-button"
-        "screenshot-button"
-        "reset-pbm-toolbar-button"
-        "smartwindow-group-tabs-button"
-        "ai-window-toggle"
-      ];
-      dirtyAreaCache = [
-        "nav-bar"
-        "vertical-tabs"
-        "toolbar-menubar"
-        "TabsToolbar"
-        "PersonalToolbar"
-      ];
-      currentVersion = 28;
-      newElementCount = 3;
-    };
     discovery.enabled = false;
     contentblocking.category = "strict";
     bookmarks.addedImportButton = false;
     toolbars.bookmarks.visibility = "always";
+    translations.enable = true;
     tabs.allow_transparent_browser = true;
   };
   services = {
