@@ -415,7 +415,7 @@ in {
         ]
       );
       transformColor = defun (with types; [ int string ]) (inputVal:
-        builtins.toString (inputVal / 255)
+        builtins.toString (inputVal / 255.0)
       );
     in
     ((types.list types.luaArgs) [
