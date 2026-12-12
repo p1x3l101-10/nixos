@@ -43,6 +43,7 @@
   ];
   system.allowedUnfree.packages = [
     "steam"
+    "steam-with-millennium"
     "steam-unwrapped"
   ];
   hardware = {
