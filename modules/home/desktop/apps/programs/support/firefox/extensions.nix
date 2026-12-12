@@ -1,40 +1,72 @@
 { ext, ... }:
 
-{
-  settings = {};
-  packages = with ext.inputs.nur.legacyPackages.${ext.system}.repos.rycee.firefox-addons; [
-    batchcamp
-    pronoundb
-    purpleadblock
-    twitch-auto-points
-    stylus
-    ublock-origin
-    sponsorblock
-    return-youtube-dislikes
-    ipfs-companion
-    old-reddit-redirect
-    reddit-enhancement-suite
-    keepassxc-browser
-    redirect-to-wiki-gg
-    unpaywall
-    #tampermonkey
-    stylus
-    steam-database
-    indie-wiki-buddy
-    darkreader
-    startpage-private-search
-    youtube-nonstop
-    youtube-no-translation
-    youtube-shorts-block
-    varia-integrator
-    ubo-scope
-    tetrio-plus
-    temporary-containers-plus
-    nekocap
-    modrinthify
-    google-container
-    facebook-container
-    disconnect
-    zen-internet
-  ];
-}
+let
+  types = ext.lib.infusion.mkTypes "Firefox Extensions" (yants: with yants; {
+    validExtensionBlock = struct "validExtensionBlock" {
+      force = bool;
+      settings = attrs any;
+      packages = list drv;
+    };
+    processedExtension = struct "processedExtension" {
+      addonId = string;
+      settings = attrs any;
+      package = drv;
+      permissions = list string;
+    };
+    extensionConfig = struct "extensionConfig" {
+      settings = attrs any;
+      permissions = option (list string);
+    };
+  });
+  inherit (types) defun;
+  filterNull = defun (with types; [ (list (option any)) (list any) ]) (list:
+    builtins.filter (x: !builtins.isNull x) list
+  );
+  processExtensions = defun (with types; [ (list (either processedExtension drv)) validExtensionBlock ]) (extensionList:
+    {
+      force = true;
+      settings = builtins.listToAttrs (filterNull (map
+        (x:
+          if (types.processedExtension.check x) then (
+            {
+              name = x.addonId;
+              value = {
+                force = true;
+                inherit (x) settings permissions;
+              };
+            }
+          ) else (
+            null
+          )
+        )
+        extensionList
+      ));
+      packages = (map
+        (x:
+          if (types.drv.check x) then (
+            x
+          ) else (
+            x.package
+          )
+        )
+        extensionList
+      );
+    }
+  );
+
+  flakeRepo = flakeName: usesLegacyPackages: ext.inputs.${flakeName}.${if usesLegacyPackages then "legacyPackages" else "packages"}.${ext.system};
+  nurRepo = repoName: (flakeRepo "nur" true).repos.${repoName};
+in
+
+types.validExtensionBlock (processExtensions (import ./raw/extensions.nix {
+  extensionRepos = {
+    ryceeNur = (nurRepo "rycee").firefox-addons;
+  };
+  mkConfExtension = defun (with types; [ drv extensionConfig processedExtension ]) (package: config:
+    {
+      inherit (package) addonId;
+      inherit (config) settings permissions;
+      inherit package;
+    }
+  );
+}))
