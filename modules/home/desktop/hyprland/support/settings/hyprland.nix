@@ -365,10 +365,22 @@ in {
         [
           "kitty"
           "foot"
+        ]
+      )
+      (map
+        (class: mkTransparent { inherit class; } config.stylix.opacity.applications)
+        [
           "vesktop"
           "org.prismlauncher.PrismLauncher"
         ]
       )
+      (mkRule {
+        match.class = "firefox";
+        "darkwindow:shade" = hl.plugin.darkwindow.build_rule_effect {
+          shader = "firefoxTransparency";
+          targetOpacity = config.stylix.opacity.applications;
+        };
+      })
       # Stop kitty from fullscreening
       (noMaximize { class = "kitty"; })
       # Set games to the game type
@@ -402,11 +414,18 @@ in {
           shaderConstructor
         ]
       );
+      transformColor = defun (with types; [ int string ]) (inputVal:
+        builtins.toString (inputVal / 255)
+      );
     in
     ((types.list types.luaArgs) [
       (mkShader "enforceTransparent" {
         from = "chromakey";
         args = with config.lib.stylix.colors; "bkg=[${base00-dec-r} ${base00-dec-g} ${base00-dec-b}]";
+      })
+      (mkShader "firefoxTransparency" {
+        from = "chromakey";
+        args = "bkg=[${transformColor 43} ${transformColor 42} ${transformColor 51}]";
       })
     ])
   );
