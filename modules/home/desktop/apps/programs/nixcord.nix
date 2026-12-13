@@ -16,7 +16,6 @@ in
     discord.enable = false;
     vesktop = {
       enable = true;
-      package = ext.stable.pkgs.vesktop;
       settings = {
         MINIMIZE_TO_TRAY = false;
         discordBranch = "stable";
@@ -72,6 +71,7 @@ in
           steam = true;
           vrcx = true;
         };
+        /*
         shikiCodeblocks = {
           enable = true;
           customTheme = (let
@@ -83,6 +83,7 @@ in
           tryDiscordHighlighter = "SECONDARY";
           useDevIcon = "COLOR";
         };
+        */
         spotifyCrack.enable = true;
         volumeBooster.enable = true;
         webRichPresence.enable = true;
