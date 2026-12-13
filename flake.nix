@@ -2,11 +2,11 @@
   inputs = {
     # Start with a bajilion nixpkgs versions, because sometimes I need stable versions
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
-    nixpkgs-25_11.url = "github:NixOS/nixpkgs/nixos-25.11";
     nixpkgs-26_05.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs-26_11.url = "github:NixOS/nixpkgs/nixos-26.11";
     # Pin the common ones
     nixpkgs.follows = "nixpkgs-unstable";
-    nixpkgs-stable.follows = "nixpkgs-26_05";
+    nixpkgs-stable.follows = "nixpkgs-26_11";
     # Only used for an internal flake registry so I dont need to use `--impure`
     nixpkgs-unfree = {
       url = "github:numtide/nixpkgs-unfree";
