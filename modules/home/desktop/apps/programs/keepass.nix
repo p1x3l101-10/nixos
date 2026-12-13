@@ -20,7 +20,10 @@
         TrayIconAppearance = "monochrome-${config.stylix.polarity}";
       };
       SSHAgent.Enabled = false;
-      Security.IconDownloadFallback = true;
+      Security = {
+        LockDatabaseIdle = false;
+        IconDownloadFallback = true;
+      };
     };
   };
   home.packages = with pkgs; [
