@@ -16,6 +16,7 @@ in
     discord.enable = false;
     vesktop = {
       enable = true;
+      package = ext.stable.pkgs.vesktop;
       settings = {
         MINIMIZE_TO_TRAY = false;
         discordBranch = "stable";
