@@ -140,6 +140,8 @@ in {
         (b "R" (dsp.exec_cmd._raw globals.spotlight))
         (b ["SHIFT" "R"] (dsp.exec_cmd globals.powerMenu))
         (b ["ALT" "L"] (dsp.exec_cmd._raw globals.lockCmd))
+        (b "S" (dsp.exec_cmd "app2unit steam.desktop"))
+        (b "A" (dsp.exec_cmd "app2unit vesktop.desktop"))
         (b "F11" dsp.window.fullscreen)
       ] ++ (# Move focus between windows
         let
