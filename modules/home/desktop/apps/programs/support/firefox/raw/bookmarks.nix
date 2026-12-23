@@ -68,6 +68,11 @@ in transcribeBookmarks {
         "Rin Penrose" = "https://www.twitch.tv/rinpenrose";
         DougDoug = "https://www.twitch.tv/dougdoug";
       };
+      Elite = {
+        Inara = "https://inara,cz/elite";
+        "Star Map" = "https://www.edsm.net/en/search";
+        Spansh = "https://spansh.co.uk";
+      };
     })
   ];
 }
