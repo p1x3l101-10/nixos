@@ -73,6 +73,7 @@ in transcribeBookmarks {
         "Star Map" = "https://www.edsm.net/en/search";
         Spansh = "https://spansh.co.uk";
       };
+      "Learn Assembly" = "https://chibiakumas.com";
     })
   ];
 }
