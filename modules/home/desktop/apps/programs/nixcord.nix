@@ -13,7 +13,6 @@ in
   # Override how stylix will generate the theme file so I can inject an alpha channel into the css generation (among other things)
   programs.nixcord = {
     enable = true;
-    discord.enable = false;
     vesktop = {
       enable = true;
       settings = {
