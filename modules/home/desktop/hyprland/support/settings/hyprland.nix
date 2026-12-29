@@ -385,6 +385,19 @@ in {
       })
       # Stop kitty from fullscreening
       (noMaximize { class = "kitty"; })
+      # Desktop pet things
+      (mkRule {
+        match.class = "deskSaw";
+        no_blur = true;
+        render_unfocused = true;
+        decorate = false;
+        allows_input = true;
+        size = "monitor_w monitor_h";
+        max_size = "monitor_w monitor_h";
+        move = "monitor_w/0.5 monitor_h/0.5";
+        float = true;
+        rounding = 0;
+      })
     ]))
   );
   "plugin.darkwindow.load_shader" = (
