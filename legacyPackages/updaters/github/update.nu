@@ -47,7 +47,12 @@ def main [
   packagePath: string
   attrPath: string
   repoAddr: string
+  targetLatestCommit: bool # When false it targets the latest release
 ] {
+  if targetLatestCommit {
+    print "NOTICE: targetLatestCommit is not yet implimented!"
+    exit -1
+  }
   let latestRelease = (
     ghApi GET ("/repos" | path join $repoAddr | path join "releases")
     | first
