@@ -385,6 +385,11 @@ in {
       })
       # Stop kitty from fullscreening
       (noMaximize { class = "kitty"; })
+      # Keep polkit window focused
+      (mkRule {
+        match.class = "hyprpolkitagent";
+        stay_focused = true;
+      })
       # Desktop pet things
       (mkRule {
         match.class = "deskSaw";
