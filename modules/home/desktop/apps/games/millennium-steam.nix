@@ -5,7 +5,7 @@ let
   mkHexColor = color: "#${color}";
 in {
   programs.millennium-steam = {
-    enable = true;
+    enable = false;
     quickCss = let
       mkColor = colorID: "${colors."base${colorID}-rgb-r"}, ${colors."base${colorID}-rgb-g"}, ${colors."base${colorID}-rgb-b"}";
     in ''

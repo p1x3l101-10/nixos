@@ -3,7 +3,7 @@
 {
   programs.steam = {
     enable = true;
-    package = pkgs.steamWithMillennium.override {
+    package = pkgs.steam.override {
       extraEnv = {
         STEAM_LAUNCH_WRAPPER_SCOPE = "1";
         PRESSURE_VESSEL_SYSTEMD_SCOPE = "1";
