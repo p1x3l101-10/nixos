@@ -82,5 +82,5 @@ in {
       };
     };
   };
-  xdg.configFile."millennium/config.json".force = true;
+  #xdg.configFile."millennium/config.json".force = true;
 }
